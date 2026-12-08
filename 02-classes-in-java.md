@@ -303,11 +303,11 @@ especially in combination with `static`.
 Note that if a `final` variable refers to an object, the reference itself
 cannot be changed, but the object it points to **can still be mutated**.
 
-```java
+"""java
 final List<String> names = new ArrayList<>();
 names.add("Alice"); // allowed — we're modifying the object
 names = new ArrayList<>(); // not allowed — reassignment is forbidden
-```
+"""
 
 Final methods cannot be overridden by subclasses and final classes cannot be subclassed.
 Using `final` helps enforce immutability and design constraints, potentially
