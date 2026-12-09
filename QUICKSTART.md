@@ -214,7 +214,7 @@ Suppose we created a file called `HelloWorld.java` which contained:
 
 ```java
 public class HelloWorld {
-    public static void main(String[] args) {
+    static void main(String[] args) {
         System.out.println("Hello, World!");
     }
 }

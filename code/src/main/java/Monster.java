@@ -43,9 +43,9 @@ public class Monster {
   // The size of this Monster.
   private int size;
   // The name of this Monster.
-  private String name;
+  private final String name;
   // The contents of this Monster's belly.
-  private Monster[] belly;
+  private final Monster[] belly;
   // The number of items in this Monster's belly.
   private int fullness;
 
@@ -125,7 +125,7 @@ public class Monster {
     this.name = name;
     this.belly = new Monster[bellyCapacity];
     this.fullness = 0;
-    this.population += 1;
+    population += 1;
   }
 
   /** Creates a new Monster with a default name, size, and belly capacity. */
@@ -467,15 +467,12 @@ public class Monster {
       return other.name == null;
     } else if (!this.name.equals(other.name)) {
       return false;
-    } else if (this.size != other.size) {
+    } else // Arrays.equals is true iff the two arrays have the same length,
+        // and each pair of their elements at corresponding positions
+        // are equal.
+        if (this.size != other.size) {
       return false;
-    } else if (!Arrays.equals(this.belly, other.belly)) {
-      // Arrays.equals is true iff the two arrays have the same length,
-      // and each pair of their elements at corresponding positions
-      // are equal.
-      return false;
-    }
-    return true;
+    } else return Arrays.equals(this.belly, other.belly);
   }
 
   @Override
